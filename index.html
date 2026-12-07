@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kribiwave | Réservez votre séjour à Kribi</title>
+<meta name="description" content="Week-end à Kribi en duo ou en famille : hébergement, pirogue vers les chutes de la Lobé, motos, jet-ski, bateau privé. Réservez avec un acompte de 35 000 FCFA.">
+<meta name="theme-color" content="#14275A">
+<link rel="icon" href="455570.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14275A; --deep:#0C1B40; --wave:#2C86C9; --sun:#EF7B2E; --sun-d:#C85E15;
+  --foam:#EEF5F8; --mist:#D6E6EE; --white:#fff; --muted:#566686; --ok:#1E8E5A; --err:#B3261E;
+  --font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--font);color:var(--navy);background:var(--foam);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;padding:.9em 1.6em;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-sun{background:var(--sun);color:#fff}
+.btn-sun:hover{background:var(--sun-d)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.26)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--deep)}
+.btn-line{background:transparent;border:1.5px solid var(--navy);color:var(--navy)}
+.btn-line:hover{background:var(--mist)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* En-tête */
+.top{position:sticky;top:0;z-index:30;background:rgba(20,39,90,.94);backdrop-filter:blur(8px);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;transform:scale(1.04);background:#fff}
+.top nav{display:none;gap:28px;font-weight:500;font-size:.95rem}
+.top nav a{text-decoration:none;opacity:.85}
+.top nav a:hover{opacity:1}
+.top .btn{padding:.6em 1.2em;font-size:.92rem}
+@media(min-width:820px){.top nav{display:flex}}
+
+/* Hero */
+.hero{position:relative;min-height:min(92svh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--deep)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,27,64,.35) 0%,rgba(12,27,64,.25) 30%,rgba(12,27,64,.88) 100%)}
+.hero-copy{position:relative;padding:120px 0 120px}
+.hero h1{font-size:clamp(2.3rem,7.2vw,4.6rem);line-height:1.02;font-weight:800;letter-spacing:-.03em;max-width:14ch;font-stretch:90%}
+.hero p.lead{margin-top:20px;max-width:46ch;font-size:clamp(1.02rem,2.4vw,1.2rem);opacity:.95}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-price{margin-top:18px;font-size:.98rem;opacity:.95}
+.hero-price strong{font-weight:800}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:70px;overflow:hidden;pointer-events:none}
+.wave svg{width:200%;height:100%;display:block;animation:drift 22s linear infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.wave svg{animation:none}html{scroll-behavior:auto}}
+
+/* Sections */
+section{position:relative}
+.sec{padding:72px 0}
+.sec h2{font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.08;letter-spacing:-.025em;font-weight:800;max-width:20ch}
+.sec .sub{margin-top:12px;color:var(--muted);max-width:56ch}
+
+/* Inclus */
+.inclus{display:grid;gap:0;margin-top:36px;border-top:1.5px solid var(--mist)}
+.inclus article{padding:26px 0;border-bottom:1.5px solid var(--mist)}
+.inclus h3{font-size:1.4rem;font-weight:800;letter-spacing:-.015em}
+.inclus p{margin-top:6px;color:var(--muted);max-width:44ch}
+@media(min-width:820px){
+  .inclus{grid-template-columns:repeat(3,1fr);border-top:0}
+  .inclus article{padding:8px 32px 8px 0;border-bottom:0}
+  .inclus article+article{padding-left:32px;border-left:1.5px solid var(--mist)}
+}
+
+/* Activités */
+.acts{background:var(--navy);color:#fff}
+.acts .sub{color:#B9CCE6}
+.acts-grid{display:grid;gap:36px;margin-top:36px}
+.acts-photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;max-height:560px;background:var(--deep)}
+.acts-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.acts-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(12,27,64,.85));font-weight:700}
+.list-inc{list-style:none}
+.list-inc li{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.list-inc li:first-child{border-top:1px solid rgba(255,255,255,.18)}
+.list-inc b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.015em}
+.list-inc span{color:#B9CCE6}
+.acts h3{margin:34px 0 4px;font-size:1.15rem;font-weight:700}
+.more{display:grid;gap:0}
+.more li{list-style:none;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.more b{font-weight:700}
+.more span{display:block;color:#B9CCE6;font-size:.95rem}
+@media(min-width:820px){
+  .acts-grid{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+  .more{grid-template-columns:1fr 1fr;column-gap:36px}
+}
+
+/* Suites */
+.chips{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--navy);background:transparent;border-radius:999px;padding:.5em 1.2em;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff}
+.gal-wrap{position:relative;margin-top:22px}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin-inline:-20px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.gal figure{flex:0 0 min(74vw,300px);scroll-snap-align:start}
+.gal button.ph{display:block;width:100%;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--mist);aspect-ratio:3/4}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{margin-top:8px;font-size:.95rem;font-weight:600}
+.gal [hidden]{display:none}
+.arrows{display:none;gap:8px;margin-top:6px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;cursor:pointer;font-size:1.2rem}
+.arrows button:hover{background:var(--navy);color:#fff}
+.hint{font-size:.9rem;color:var(--muted);margin-top:4px}
+@media(min-width:820px){.arrows{display:flex}.hint{display:none}.gal{padding-inline:0;margin-inline:0}}
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,560px);width:100%}
+dialog::backdrop{background:rgba(12,27,64,.88)}
+dialog img{width:100%;max-height:86svh;object-fit:contain;border-radius:14px}
+dialog form{position:absolute;top:8px;right:8px}
+dialog button{width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:1.3rem;cursor:pointer}
+
+/* Réservation */
+.book{background:linear-gradient(180deg,var(--foam),#fff 40%)}
+.panel{margin-top:30px;background:#fff;border-radius:26px;box-shadow:0 18px 50px -24px rgba(20,39,90,.45);border:1.5px solid var(--mist);overflow:hidden;max-width:760px}
+.steps{display:flex;border-bottom:1.5px solid var(--mist);background:var(--foam)}
+.steps li{flex:1;list-style:none;padding:14px 8px;text-align:center;font-weight:600;font-size:.9rem;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-1.5px}
+.steps li[aria-current="step"]{color:var(--navy);border-bottom-color:var(--sun)}
+.steps li.done{color:var(--ok)}
+.pane{padding:26px 22px 30px}
+.pane[hidden]{display:none}
+.pane h3{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;outline:none}
+.pane>p.intro{margin-top:4px;color:var(--muted)}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:20px 0 6px;border-radius:16px;background:var(--foam);overflow:hidden}
+.price div{padding:14px 12px;text-align:center}
+.price div+div{border-left:1.5px solid #fff}
+.price small{display:block;color:var(--muted);font-size:.8rem;line-height:1.2}
+.price b{display:block;margin-top:4px;font-size:1.15rem;font-weight:800}
+.price .now b{color:var(--sun-d)}
+.grid{display:grid;gap:16px;margin-top:20px}
+@media(min-width:620px){.grid.two{grid-template-columns:1fr 1fr}}
+label,.lbl{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=time],select{width:100%;padding:.8em .95em;border:1.5px solid #B7C8D6;border-radius:12px;background:#fff;min-height:48px}
+input:focus,select:focus{border-color:var(--wave);outline:3px solid rgba(44,134,201,.25);outline-offset:0}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.checks label{display:flex;align-items:center;gap:8px;margin:0;padding:.55em 1em;border:1.5px solid #B7C8D6;border-radius:999px;font-weight:500;cursor:pointer}
+.checks input{accent-color:var(--navy);width:18px;height:18px}
+.checks label:has(input:checked){border-color:var(--navy);background:var(--foam)}
+.err{color:var(--err);font-weight:600;font-size:.92rem;margin-top:14px;min-height:1.2em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.actions .btn-sun{flex:1 1 220px}
+
+/* Paiement */
+.nets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.net{position:relative;border:2px solid #B7C8D6;border-radius:16px;padding:14px;cursor:pointer;background:#fff;text-align:left;display:block}
+.net input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.net:has(input:checked){border-color:var(--navy);background:var(--foam)}
+.net:has(input:focus-visible){outline:3px solid var(--sun)}
+.net:has(input:disabled){opacity:.5;cursor:not-allowed}
+.net .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.net b{font-weight:800}
+.net small{display:block;color:var(--muted);margin-top:2px}
+.pay-box{margin-top:18px;border-radius:18px;background:var(--navy);color:#fff;padding:20px}
+.pay-box .k{font-size:.88rem;color:#B9CCE6}
+.pay-box .num{font-size:clamp(1.5rem,6vw,2rem);font-weight:800;letter-spacing:.01em;margin:2px 0 4px}
+.pay-box .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pay-box .copy{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:.55em 1.1em;font-weight:700;cursor:pointer}
+.pay-box hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:14px 0}
+.pay-box .amt{font-size:1.3rem;font-weight:800;color:#FFC59C}
+.how{margin:18px 0 0 1.2em;color:var(--navy)}
+.how li{margin:6px 0}
+.how code{background:var(--foam);padding:.1em .45em;border-radius:6px;font-weight:700}
+
+/* Reçu */
+.receipt-wrap{margin-top:20px;border-radius:14px;overflow:hidden;border:1.5px solid var(--mist);background:#fff}
+#receipt{width:100%;height:auto;display:block}
+.ok-banner{display:flex;gap:12px;align-items:center;background:#E7F6EE;color:#14663F;border-radius:14px;padding:12px 14px;margin-top:16px;font-weight:600}
+.next{margin-top:20px;border-radius:16px;background:var(--foam);padding:18px}
+.next h4{font-size:1.05rem;font-weight:800}
+.next p{margin-top:6px;color:var(--muted)}
+.next a.tel{display:inline-block;margin-top:8px;font-size:1.5rem;font-weight:800;text-decoration:none;color:var(--navy)}
+.retrieve{display:none;margin-top:18px;max-width:760px}
+.retrieve.on{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1.5px dashed var(--wave);padding:12px 16px;border-radius:14px}
+
+/* Pied de page */
+footer{background:var(--deep);color:#B9CCE6;padding:44px 0 110px}
+footer .wrap{display:grid;gap:22px}
+footer b{color:#fff}
+footer a{color:#fff;font-weight:700}
+@media(min-width:820px){footer{padding-bottom:44px}footer .wrap{grid-template-columns:1.3fr 1fr 1fr}}
+
+/* Barre collante mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1.5px solid var(--mist);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .25s}
+.sticky.on{transform:none}
+.sticky small{display:block;color:var(--muted);font-size:.78rem;line-height:1.2}
+.sticky b{font-size:1.1rem;font-weight:800}
+@media(min-width:820px){.sticky{display:none}}
+
+/* Formules */
+.packs{display:grid;gap:18px;margin-top:26px}
+.pack{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--mist);border-radius:24px;padding:24px 22px}
+.pack.sel{border-color:var(--sun);box-shadow:0 0 0 3px rgba(239,123,46,.25)}
+.pack h3{font-size:1.55rem;font-weight:800;letter-spacing:-.02em}
+.pack .tag{color:var(--muted);margin-top:2px;font-size:.95rem}
+.pack .pp{margin:16px 0 10px}
+.pack .pp b{display:block;font-size:1.75rem;font-weight:800;letter-spacing:-.02em;color:var(--sun-d)}
+.pack .pp small{display:block;color:var(--muted);font-size:.9rem}
+.pack ul{list-style:none;margin:8px 0 22px;flex:1}
+.pack li{position:relative;padding:8px 0 8px 26px;border-top:1px solid var(--mist);font-size:.97rem}
+.pack li::before{content:"";position:absolute;left:4px;top:14px;width:7px;height:12px;border:solid var(--wave);border-width:0 3px 3px 0;transform:rotate(40deg) scale(.8)}
+.pack .btn{width:100%}
+.pack.feat{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pack.feat .tag{color:#B9CCE6}
+.pack.feat .pp b{color:#FFC59C}
+.pack.feat .pp small{color:#B9CCE6}
+.pack.feat li{border-top-color:rgba(255,255,255,.18)}
+.pack.feat li::before{border-color:var(--sun)}
+@media(min-width:820px){.packs{grid-template-columns:repeat(3,1fr)}}
+.sumbox{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-top:18px;padding:16px;border-radius:16px;border:1.5px solid var(--mist)}
+.sumbox b{font-size:1.2rem;font-weight:800}
+.sumbox ul{list-style:none;margin-top:6px;color:var(--muted);font-size:.92rem}
+.sumbox li{padding:2px 0}
+.sumbox .btn{padding:.5em 1.1em;font-size:.92rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top"><img src="455570.jpg" alt="Logo Kribiwave"><span>Kribiwave</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#formules">Formules</a>
+      <a href="#inclus">Le séjour</a>
+      <a href="#activites">Activités</a>
+      <a href="#suites">Les suites</a>
+      <a href="#reserver">Réserver</a>
+    </nav>
+    <a class="btn btn-sun" href="#reserver">Réserver</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <img class="hero-img" src="455545.jpg" alt="Salon de la villa avec plafond en bois sculpté et sol en marbre" fetchpriority="high">
+  <div class="hero-shade"></div>
+  <div class="wrap hero-copy">
+    <h1 id="h1">Votre séjour à Kribi, de la chambre à la plage.</h1>
+    <p class="lead">Pirogue vers les chutes de la Lobé, motos, jet-ski, bateau privé et un hébergement au choix. Des formules pour deux ou pour toute la famille.</p>
+    <div class="hero-cta">
+      <a class="btn btn-sun" href="#formules">Choisir ma formule</a>
+      <a class="btn btn-ghost" href="#suites">Voir les suites</a>
+    </div>
+    <p class="hero-price"><strong>À partir de 70 000 FCFA.</strong> Réservez avec un acompte de 35 000 FCFA, le solde se règle à l'arrivée.</p>
+  </div>
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#EEF5F8" d="M0 60C180 0 360 120 540 60S900 0 1080 60S1260 120 1440 60C1620 0 1800 120 1980 60S2340 0 2520 60S2700 120 2880 60V120H0Z"/></svg>
+  </div>
+</section>
+
+<section class="sec" id="inclus" aria-labelledby="h-inclus">
+  <div class="wrap">
+    <h2 id="h-inclus">Tout s'organise au même endroit</h2>
+    <p class="sub">Vous choisissez vos dates, nous nous occupons du reste.</p>
+    <div class="inclus">
+      <article>
+        <h3>Logement</h3>
+        <p>Chambre climatisée, studio ou appartement selon la formule, avec piscine ou bord de mer pour les formules supérieures.</p>
+      </article>
+      <article>
+        <h3>Activités</h3>
+        <p>Pirogue vers les chutes de la Lobé, motos, jet-ski, bateau privé et visite culturelle, selon la formule.</p>
+      </article>
+      <article>
+        <h3>Déplacements</h3>
+        <p>À votre arrivée à Kribi, un véhicule vous récupère à l'agence et vous conduit à l'hôtel. Déplacements locaux inclus avec la formule Duo Excellence.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec acts" id="activites" aria-labelledby="h-acts">
+  <div class="wrap">
+    <h2 id="h-acts">Le sable, la mer et la forêt, à quelques minutes</h2>
+    <p class="sub">Kribi est l'une des rares villes où la forêt tropicale rencontre l'océan. Votre séjour en profite.</p>
+    <div class="acts-grid">
+      <figure class="acts-photo">
+        <img src="quad.jpg" alt="Deux personnes sur une moto de plage, sur le sable de Kribi" loading="lazy">
+        <figcaption>Motos sur le sable de Kribi</figcaption>
+      </figure>
+      <div>
+        <ul class="list-inc">
+          <li><b>Pirogue vers les chutes de la Lobé</b><span>Des chutes qui tombent directement dans l'océan.</span></li>
+          <li><b>Balade en convoi de motos, moto quad</b><span>Sur le sable et les pistes autour de Kribi.</span></li>
+          <li><b>Jet-ski</b><span>Une session sur l'eau, pour deux ou en famille.</span></li>
+          <li><b>Bateau privé en mer</b><span>Une sortie au large avec la formule Excellence.</span></li>
+          <li><b>Visite culturelle</b><span>Village pygmée ou artisanat local.</span></li>
+          <li><b>Séance photo</b><span>Un souvenir de votre séjour avec la formule Excellence.</span></li>
+        </ul>
+        <h3>À découvrir autour de Kribi</h3>
+        <ul class="more">
+          <li><b>Plage d'Ebodjé</b><span>Village de pêcheurs. Ponte des tortues marines selon la saison.</span></li>
+          <li><b>Parc national de Campo Ma'an</b><span>Excursion nature dans la forêt côtière.</span></li>
+          <li><b>Poisson braisé</b><span>Les tables au bord de plage, un classique de Kribi.</span></li>
+          <li><b>Paddle et pêche</b><span>Pour profiter de la lagune et de la mer au calme.</span></li>
+        </ul>
+        <p class="sub" style="margin-top:16px">Les activités incluses dépendent de la formule choisie. Les visites de la deuxième liste sont à organiser avec nous.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="formules" aria-labelledby="h-form">
+  <div class="wrap">
+    <h2 id="h-form">Choisissez votre formule</h2>
+    <p class="sub">Un week-end à deux ou une escapade familiale. Chaque formule comprend hébergement et activités.</p>
+    <div class="chips" role="group" aria-label="Type de séjour">
+      <button class="chip gchip" type="button" data-g="duo" aria-pressed="true">En duo</button>
+      <button class="chip gchip" type="button" data-g="famille" aria-pressed="false">En famille (4 personnes)</button>
+    </div>
+    <div class="packs" id="packs"></div>
+    <p class="hint" style="display:block;margin-top:14px">L'acompte de 35 000 FCFA est payé en ligne. Le reste se règle à l'arrivée.</p>
+  </div>
+</section>
+
+<section class="sec" id="suites" aria-labelledby="h-suites">
+  <div class="wrap">
+    <h2 id="h-suites">Les suites</h2>
+    <p class="sub">Deux ambiances : une villa au plafond en bois, des appartements modernes.</p>
+    <div class="chips" role="group" aria-label="Filtrer les photos">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Tout voir</button>
+      <button class="chip" type="button" data-f="villa" aria-pressed="false">La villa</button>
+      <button class="chip" type="button" data-f="appart" aria-pressed="false">Les appartements</button>
+    </div>
+    <div class="gal-wrap">
+      <div class="gal" id="gal" tabindex="0" aria-label="Photos des suites, faites défiler">
+        <figure data-g="villa"><button class="ph" type="button"><img src="455545.jpg" alt="Grand salon de la villa" loading="lazy"></button><figcaption>Grand salon</figcaption></figure>
+        <figure data-g="villa"><button class="ph" type="button"><img src="455546.jpg" alt="Salle à manger de la villa" loading="lazy"></button><figcaption>Salle à manger</figcaption></figure>
+        <figure data-g="villa"><button class="ph" type="button"><img src="455544.jpg" alt="Cuisine équipée de la villa" loading="lazy"></button><figcaption>Cuisine équipée</figcaption></figure>
+        <figure data-g="villa"><button class="ph" type="button"><img src="455541.jpg" alt="Chambre climatisée de la villa" loading="lazy"></button><figcaption>Chambre</figcaption></figure>
+        <figure data-g="villa"><button class="ph" type="button"><img src="455542.jpg" alt="Chambre avec fauteuil et porte-fenêtre" loading="lazy"></button><figcaption>Chambre avec coin détente</figcaption></figure>
+        <figure data-g="villa"><button class="ph" type="button"><img src="455548.jpg" alt="Salle de bain de la villa" loading="lazy"></button><figcaption>Salle de bain</figcaption></figure>
+        <figure data-g="appart"><button class="ph" type="button"><img src="455560.jpg" alt="Salon turquoise avec télévision" loading="lazy"></button><figcaption>Salon, TV connectée</figcaption></figure>
+        <figure data-g="appart"><button class="ph" type="button"><img src="455567.jpg" alt="Salon et salle à manger de l'appartement" loading="lazy"></button><figcaption>Salon et salle à manger</figcaption></figure>
+        <figure data-g="appart"><button class="ph" type="button"><img src="455568.jpg" alt="Table à manger avec chaises turquoise" loading="lazy"></button><figcaption>Salle à manger</figcaption></figure>
+        <figure data-g="appart"><button class="ph" type="button"><img src="455569.jpg" alt="Salon lumineux avec canapé d'angle" loading="lazy"></button><figcaption>Salon</figcaption></figure>
+        <figure data-g="appart"><button class="ph" type="button"><img src="455558.jpg" alt="Salon avec canapé d'angle orange et salle à manger" loading="lazy"></button><figcaption>Salon, version terre cuite</figcaption></figure>
+        <figure data-g="appart"><button class="ph" type="button"><img src="455563.jpg" alt="Chambre blanche climatisée" loading="lazy"></button><figcaption>Chambre climatisée</figcaption></figure>
+        <figure data-g="appart"><button class="ph" type="button"><img src="455564.jpg" alt="Chambre avec mur bleu nuit et deux appliques" loading="lazy"></button><figcaption>Chambre</figcaption></figure>
+        <figure data-g="appart"><button class="ph" type="button"><img src="455566.jpg" alt="Cuisine en bois avec plaque de cuisson et réfrigérateur" loading="lazy"></button><figcaption>Cuisine équipée</figcaption></figure>
+        <figure data-g="appart"><button class="ph" type="button"><img src="455562.jpg" alt="Salle de douche avec douche à effet pluie" loading="lazy"></button><figcaption>Salle de douche</figcaption></figure>
+      </div>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Photos précédentes">&larr;</button>
+        <button type="button" id="next" aria-label="Photos suivantes">&rarr;</button>
+      </div>
+      <p class="hint">Glissez vers la gauche pour voir la suite. Touchez une photo pour l'agrandir.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec book" id="reserver" aria-labelledby="h-res">
+  <div class="wrap">
+    <h2 id="h-res">Réservez en trois étapes</h2>
+    <p class="sub">Un acompte de 35 000 FCFA garantit votre place. Vous recevez ensuite votre reçu et le numéro à appeler à votre arrivée.</p>
+
+    <div class="retrieve" id="retrieve">
+      <span>Vous avez déjà une réservation sur cet appareil.</span>
+      <button class="btn btn-line" type="button" id="retrieveBtn">Retrouver mon reçu</button>
+    </div>
+
+    <div class="panel">
+      <ol class="steps" id="steps" aria-label="Étapes de réservation">
+        <li aria-current="step">1. Séjour</li>
+        <li>2. Paiement</li>
+        <li>3. Reçu</li>
+      </ol>
+
+      <!-- Étape 1 -->
+      <form class="pane" id="pane1" novalidate>
+        <h3 tabindex="-1">Votre séjour</h3>
+        <p class="intro">Quelques informations pour préparer votre arrivée.</p>
+        <div class="sumbox">
+          <div><span class="lbl">Formule choisie</span><b id="sumPack"></b><ul id="sumList"></ul></div>
+          <a class="btn btn-line" href="#formules">Changer</a>
+        </div>
+        <div class="price" aria-label="Récapitulatif des montants">
+          <div><small>Séjour</small><b data-p="total"></b></div>
+          <div class="now"><small>À payer maintenant</small><b data-p="dep"></b></div>
+          <div><small>À l'arrivée</small><b data-p="rest"></b></div>
+        </div>
+        <div class="grid two">
+          <div><label for="name">Nom complet</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div><label for="phone">Téléphone (WhatsApp)</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="6 XX XX XX XX" required></div>
+          <div><label for="arrival">Date d'arrivée</label><input id="arrival" name="arrival" type="date" required></div>
+          <div><label for="departure">Date de départ</label><input id="departure" name="departure" type="date" required></div>
+          <div><label for="guests">Nombre de personnes</label><select id="guests" name="guests"></select></div>
+          <div><label for="eta">Heure d'arrivée prévue <small>(facultatif)</small></label><input id="eta" name="eta" type="time"></div>
+          <div><label for="agency">Agence ou point d'arrivée <small>(facultatif)</small></label><input id="agency" name="agency" type="text" placeholder="Ex. agence de bus à Kribi"></div>
+          <div><label for="email">Email <small>(facultatif)</small></label><input id="email" name="email" type="email" autocomplete="email"></div>
+        </div>
+        <p class="err" id="err1" role="alert"></p>
+        <div class="actions"><button class="btn btn-sun" type="submit">Continuer vers le paiement</button></div>
+      </form>
+
+      <!-- Étape 2 -->
+      <form class="pane" id="pane2" novalidate hidden>
+        <h3 tabindex="-1">Payez l'acompte</h3>
+        <p class="intro">Envoyez <strong data-p="dep"></strong> par Mobile Money, puis saisissez l'identifiant de la transaction.</p>
+        <div class="nets" role="radiogroup" aria-label="Moyen de paiement">
+          <label class="net"><input type="radio" name="net" value="orange" checked><span class="dot" style="background:#FF7900"></span><b>Orange Money</b><small>Réseau Orange</small></label>
+          <label class="net" id="netMtnLabel"><input type="radio" name="net" value="mtn"><span class="dot" style="background:#FFCC00"></span><b>MTN MoMo</b><small id="mtnSmall">Réseau MTN</small></label>
+        </div>
+        <div class="pay-box" aria-live="polite">
+          <div class="k">Envoyez à ce numéro</div>
+          <div class="row"><div class="num" id="payNum"></div><button class="copy" type="button" id="copyBtn">Copier le numéro</button></div>
+          <div class="k" id="payName"></div>
+          <hr>
+          <div class="row"><span class="k">Montant à envoyer</span><span class="amt" data-p="dep"></span></div>
+        </div>
+        <ol class="how" id="how"></ol>
+        <div class="grid two" style="margin-top:22px">
+          <div><label for="payer">Numéro qui a payé</label><input id="payer" type="tel" inputmode="tel" placeholder="6 XX XX XX XX" required></div>
+          <div><label for="txid">Identifiant de transaction</label><input id="txid" type="text" autocomplete="off" placeholder="Reçu par SMS" required></div>
+        </div>
+        <p class="err" id="err2" role="alert"></p>
+        <div class="actions">
+          <button class="btn btn-line" type="button" id="back2">Retour</button>
+          <button class="btn btn-sun" type="submit">J'ai payé, générer mon reçu</button>
+        </div>
+      </form>
+
+      <!-- Étape 3 -->
+      <div class="pane" id="pane3" hidden>
+        <h3 tabindex="-1">Votre reçu de réservation</h3>
+        <div class="ok-banner"><span>Acompte déclaré. Kribiwave vérifie le paiement et confirme votre réservation.</span></div>
+        <div class="receipt-wrap"><canvas id="receipt" role="img" aria-label="Reçu de réservation"></canvas></div>
+        <p class="sr" id="receiptText"></p>
+        <div class="actions">
+          <button class="btn btn-sun" type="button" id="dl">Télécharger le reçu</button>
+          <a class="btn btn-navy" id="wa" href="#" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+        </div>
+        <div class="next">
+          <h4>À votre arrivée à Kribi</h4>
+          <p>Appelez ce numéro. Nous venons vous récupérer à l'agence et vous conduisons à l'hôtel.</p>
+          <a class="tel" id="telLink" href="#"></a>
+        </div>
+        <div class="actions"><button class="btn btn-line" type="button" id="again">Nouvelle réservation</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Kribiwave</b><br>Séjours, activités et accueil à Kribi, Cameroun. Ouvert 24h/24.</div>
+    <div><b>Réservations</b><br><a id="footTel" href="#"></a></div>
+    <div><b>Paiement</b><br>Orange Money et MTN MoMo. Acompte de 35 000 FCFA, solde à l'arrivée.</div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div><small>Réservez dès</small><b data-p="dep"></b></div>
+  <a class="btn btn-sun" href="#reserver">Réserver</a>
+</div>
+
+<dialog id="lb" aria-label="Photo agrandie"><img alt=""><form method="dialog"><button aria-label="Fermer">&times;</button></form></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script>
+/* =====================================================
+   CONFIGURATION : modifiez ici vos numéros, acomptes et formules
+   ===================================================== */
+const CONFIG = {
+  brand: "Kribiwave",
+  deposit: 35000,                   // acompte par défaut (FCFA). Peut être changé par formule avec "deposit" dans PACKS
+  agencyPhone: "+237690741737",     // réservations, WhatsApp de vérification et appel à l'arrivée
+  orange: { number: "+237690741737", label: "+237 6 90 74 17 37", holder: "" },
+  mtn:    { number: "",              label: "",                    holder: "" } // à renseigner : ex. "+237670000000" / "+237 6 70 00 00 00"
+};
+
+/* prices : { nombre de personnes : prix total en FCFA } */
+const PACKS = [
+  { id: "duo-decouverte", group: "duo", name: "Découverte", tag: "Idéal pour une première visite à Kribi",
+    prices: { 1: 70000, 2: 130000 },
+    includes: ["Hébergement en chambre climatisée", "Excursion en pirogue vers les chutes de la Lobé", "Balade en convoi de motos", "Assistance Kribiwave pendant tout le séjour"] },
+  { id: "duo-serenite", group: "duo", name: "Sérénité", tag: "Un week-end à deux, entre détente et aventure",
+    prices: { 1: 230000, 2: 270000 },
+    includes: ["Hébergement confortable avec piscine", "Pirogue, chutes de la Lobé et visite culturelle (village pygmée ou artisanat local)", "Balade en convoi de motos", "Session de jet-ski pour deux"] },
+  { id: "duo-excellence", group: "duo", name: "Excellence", tag: "L'expérience haut de gamme", feat: true,
+    prices: { 1: 300000, 2: 350000 },
+    includes: ["Studio de standing", "Pirogue et chutes de la Lobé", "Sortie en bateau privé en mer", "Jet-ski et balade en convoi de motos", "Visite culturelle (village pygmée ou artisanat local)", "Séance photo", "Déplacements locaux inclus pendant tout le séjour"] },
+  { id: "fam-decouverte", group: "famille", name: "Découverte", tag: "Un premier séjour en famille à Kribi",
+    prices: { 4: 300000 },
+    includes: ["Appartement 2 chambres climatisé", "Balade en pirogue aux chutes de la Lobé", "Session de moto quad", "Assistance Kribiwave pendant tout le séjour"] },
+  { id: "fam-serenite", group: "famille", name: "Sérénité", tag: "Détente et aventure en famille",
+    prices: { 4: 550000 },
+    includes: ["Appartement confort 2 chambres avec piscine", "Pirogue, chutes de la Lobé et visite culturelle (village pygmée ou artisanat local)", "Moto quad", "Séance de jet-ski", "Assistance premium Kribiwave"] },
+  { id: "fam-excellence", group: "famille", name: "Excellence", tag: "Le séjour haut de gamme pour la famille", feat: true,
+    prices: { 4: 850000 },
+    includes: ["Appartement standing en bordure de mer", "Pirogue et chutes de la Lobé", "Balade privée en bateau en haute mer", "Jet-ski et moto quad", "Visite culturelle (village pygmée ou artisanat local)", "Shooting photo souvenir", "Assistance VIP Kribiwave"] }
+];
+
+/* ===== Utilitaires ===== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = n => Number(n).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g, " ") + " FCFA";
+const prettyPhone = p => p.replace(/^\+237(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, "+237 $1 $2 $3 $4 $5");
+const longDate = v => v ? new Date(v + "T00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem("kw_reservation")); } catch(e){ return null; } },
+  set(v){ try { localStorage.setItem("kw_reservation", JSON.stringify(v)); } catch(e){} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let res = {};
+let group = "duo", cur = PACKS[0], people = 2;
+
+const groupLabel = g => g === "duo" ? "Duo" : "Famille";
+const peopleLabel = (g, n) => g === "famille" ? "4 personnes" : (n === 2 ? "Couple (2 personnes)" : "1 personne");
+function amounts(){
+  const total = cur.prices[people];
+  const dep = Math.min(cur.deposit ?? CONFIG.deposit, total);
+  return { total, dep, rest: total - dep };
+}
+
+/* ===== Formules ===== */
+function renderPacks(){
+  const box = $("#packs");
+  box.innerHTML = PACKS.filter(p => p.group === group).map(p => {
+    const keys = Object.keys(p.prices).map(Number);
+    const top = p.prices[Math.max(...keys)];
+    const price = p.group === "duo"
+      ? `<b>${fmt(p.prices[2])}</b><small>pour un couple</small><small>${fmt(p.prices[1])} pour 1 personne</small>`
+      : `<b>${fmt(top)}</b><small>pour 4 personnes</small>`;
+    return `<article class="pack${p.feat ? " feat" : ""}${p.id === cur.id ? " sel" : ""}">
+      <h3>${esc(p.name)}</h3><p class="tag">${esc(p.tag)}</p>
+      <div class="pp">${price}</div>
+      <ul>${p.includes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+      <button class="btn ${p.feat ? "btn-sun" : "btn-navy"}" type="button" data-id="${p.id}">Choisir cette formule</button>
+    </article>`;
+  }).join("");
+}
+$$(".gchip").forEach(c => c.addEventListener("click", () => {
+  group = c.dataset.g;
+  $$(".gchip").forEach(x => x.setAttribute("aria-pressed", x === c));
+  renderPacks();
+}));
+$("#packs").addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if (!b) return;
+  cur = PACKS.find(p => p.id === b.dataset.id);
+  group = cur.group;
+  people = cur.group === "famille" ? 4 : (people === 1 ? 1 : 2);
+  refresh(); renderPacks();
+  go(0, false);
+  $("#reserver").scrollIntoView({ behavior: "smooth" });
+});
+
+function refresh(){
+  const a = amounts();
+  $$('[data-p="total"]').forEach(e => e.textContent = fmt(a.total));
+  $$('[data-p="dep"]').forEach(e => e.textContent = fmt(a.dep));
+  $$('[data-p="rest"]').forEach(e => e.textContent = fmt(a.rest));
+  $("#sumPack").textContent = `${groupLabel(cur.group)} ${cur.name}`;
+  $("#sumList").innerHTML = cur.includes.map(i => `<li>${esc(i)}</li>`).join("");
+  const sel = $("#guests");
+  if (cur.group === "famille"){
+    sel.innerHTML = `<option value="4">4 personnes</option>`; sel.value = "4"; sel.disabled = true;
+  } else {
+    sel.disabled = false;
+    sel.innerHTML = `<option value="1">1 personne</option><option value="2">Couple (2 personnes)</option>`;
+    sel.value = String(people);
+  }
+}
+$("#guests").addEventListener("change", e => { people = Number(e.target.value); refresh(); });
+renderPacks(); refresh();
+
+/* ===== Contacts ===== */
+$("#footTel").textContent = prettyPhone(CONFIG.agencyPhone);
+$("#footTel").href = "tel:" + CONFIG.agencyPhone;
+$("#telLink").textContent = prettyPhone(CONFIG.agencyPhone);
+$("#telLink").href = "tel:" + CONFIG.agencyPhone;
+
+/* ===== Dates ===== */
+const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+const todayStr = today.toISOString().slice(0, 10);
+$("#arrival").min = todayStr; $("#departure").min = todayStr;
+$("#arrival").addEventListener("change", e => { $("#departure").min = e.target.value || todayStr; });
+
+/* ===== Galerie ===== */
+const gal = $("#gal");
+$$(".chip").forEach(c => c.addEventListener("click", () => {
+  $$(".chip").forEach(x => x.setAttribute("aria-pressed", x === c));
+  const f = c.dataset.f;
+  $$("figure", gal).forEach(fig => fig.hidden = !(f === "all" || fig.dataset.g === f));
+  gal.scrollTo({ left: 0 });
+}));
+const step = () => gal.clientWidth * 0.8;
+$("#prev").addEventListener("click", () => gal.scrollBy({ left: -step(), behavior: "smooth" }));
+$("#next").addEventListener("click", () => gal.scrollBy({ left: step(), behavior: "smooth" }));
+const lb = $("#lb");
+gal.addEventListener("click", e => {
+  const img = e.target.closest("button.ph img");
+  if (!img) return;
+  $("img", lb).src = img.src; $("img", lb).alt = img.alt;
+  lb.showModal();
+});
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+/* ===== Barre mobile ===== */
+const sticky = $("#sticky"), hero = $(".hero"), book = $("#reserver");
+let heroOut = false, bookIn = false;
+const upd = () => sticky.classList.toggle("on", heroOut && !bookIn);
+new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; upd(); }).observe(hero);
+new IntersectionObserver(([e]) => { bookIn = e.isIntersecting; upd(); }, { threshold: 0.12 }).observe(book);
+
+/* ===== Étapes ===== */
+const panes = [$("#pane1"), $("#pane2"), $("#pane3")];
+function go(n, focus = true){
+  panes.forEach((p, i) => p.hidden = i !== n);
+  $$("#steps li").forEach((li, i) => {
+    li.classList.toggle("done", i < n);
+    if (i === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+  });
+  if (focus){
+    const h = $("h3", panes[n]);
+    $(".panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => h.focus({ preventScroll: true }), 250);
+  }
+}
+
+/* Étape 1 */
+panes[0].addEventListener("submit", e => {
+  e.preventDefault();
+  const err = $("#err1"); err.textContent = "";
+  const name = $("#name").value.trim();
+  const phone = $("#phone").value.replace(/[^\d+]/g, "");
+  const arrival = $("#arrival").value, departure = $("#departure").value;
+  const email = $("#email").value.trim();
+  if (name.length < 3) return fail(err, "#name", "Saisissez votre nom complet.");
+  if (phone.replace(/\D/g, "").length < 8) return fail(err, "#phone", "Saisissez un numéro de téléphone valide.");
+  if (!arrival) return fail(err, "#arrival", "Choisissez votre date d'arrivée.");
+  if (arrival < todayStr) return fail(err, "#arrival", "La date d'arrivée ne peut pas être passée.");
+  if (!departure) return fail(err, "#departure", "Choisissez votre date de départ.");
+  if (departure <= arrival) return fail(err, "#departure", "Le départ doit être après l'arrivée.");
+  if (email && !/^\S+@\S+\.\S+$/.test(email)) return fail(err, "#email", "Cet email n'est pas valide.");
+  const a = amounts();
+  res = {
+    name, phone, email, arrival, departure,
+    pack: `${groupLabel(cur.group)} ${cur.name}`,
+    guests: peopleLabel(cur.group, people),
+    includes: cur.includes,
+    agency: $("#agency").value.trim(), eta: $("#eta").value,
+    total: a.total, deposit: a.dep, rest: a.rest
+  };
+  setupPayment();
+  go(1);
+});
+function fail(el, sel, msg){ el.textContent = msg; $(sel).focus(); return false; }
+
+/* Étape 2 */
+const NET = {
+  orange: { name: "Orange Money", ussd: "#150#" },
+  mtn: { name: "MTN MoMo", ussd: "*126#" }
+};
+function setupPayment(){
+  const mtnOk = !!CONFIG.mtn.number;
+  const mtnInput = $('input[value="mtn"]');
+  mtnInput.disabled = !mtnOk;
+  $("#mtnSmall").textContent = mtnOk ? "Réseau MTN" : "Bientôt disponible";
+  if (!mtnOk && mtnInput.checked) $('input[value="orange"]').checked = true;
+  renderNet();
+}
+function renderNet(){
+  const k = $('input[name="net"]:checked').value;
+  const cfg = CONFIG[k];
+  $("#payNum").textContent = cfg.label || prettyPhone(cfg.number);
+  $("#payName").textContent = cfg.holder ? "Au nom de " + cfg.holder : "";
+  $("#how").innerHTML =
+    `<li>Composez <code>${NET[k].ussd}</code> ou ouvrez l'application ${NET[k].name}.</li>` +
+    `<li>Choisissez le transfert d'argent vers le numéro ci-dessus.</li>` +
+    `<li>Envoyez exactement <code>${fmt(res.deposit || amounts().dep)}</code> et validez avec votre code secret.</li>` +
+    `<li>Notez l'identifiant de transaction reçu par SMS, puis saisissez-le ci-dessous.</li>`;
+}
+$$('input[name="net"]').forEach(r => r.addEventListener("change", renderNet));
+$("#copyBtn").addEventListener("click", async () => {
+  const k = $('input[name="net"]:checked').value;
+  const txt = CONFIG[k].number.replace("+237", "");
+  const b = $("#copyBtn");
+  try { await navigator.clipboard.writeText(txt); b.textContent = "Numéro copié"; }
+  catch(e){ b.textContent = txt; }
+  setTimeout(() => b.textContent = "Copier le numéro", 2200);
+});
+$("#back2").addEventListener("click", () => go(0));
+panes[1].addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("#err2"); err.textContent = "";
+  const payer = $("#payer").value.replace(/[^\d+]/g, "");
+  const tx = $("#txid").value.trim();
+  if (payer.replace(/\D/g, "").length < 8) return fail(err, "#payer", "Saisissez le numéro qui a effectué le paiement.");
+  if (tx.length < 6) return fail(err, "#txid", "L'identifiant de transaction doit contenir au moins 6 caractères.");
+  const k = $('input[name="net"]:checked').value;
+  res.method = NET[k].name; res.payer = payer; res.txid = tx;
+  res.ref = makeRef(); res.issuedAt = new Date().toISOString();
+  store.set(res);
+  await showReceipt();
+  go(2);
+});
+function makeRef(){
+  const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const r = crypto.getRandomValues(new Uint8Array(4));
+  const d = new Date();
+  const ymd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  return "KW-" + ymd + "-" + [...r].map(x => a[x % a.length]).join("");
+}
+
+/* ===== Reçu (dessiné sur canvas, identique à l'écran et au fichier) ===== */
+const loadImg = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+const makeQR = text => {
+  if (!window.QRCode) return null;
+  try {
+    const d = document.createElement("div");
+    new QRCode(d, { text, width: 300, height: 300, colorDark: "#14275A", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+    return d.querySelector("canvas");
+  } catch(e){ return null; }
+};
+async function showReceipt(){
+  try {
+    await Promise.all([
+      document.fonts.load('800 40px "Bricolage Grotesque"'),
+      document.fonts.load('600 30px "Bricolage Grotesque"'),
+      document.fonts.load('400 30px "Bricolage Grotesque"')
+    ]);
+  } catch(e){}
+  const logo = await loadImg("455570.jpg");
+  const W = 1080, work = document.createElement("canvas");
+  work.width = W; work.height = 3000;
+  const g = work.getContext("2d");
+  const F = (w, s) => `${w} ${s}px "Bricolage Grotesque", system-ui, sans-serif`;
+  const NAVY = "#14275A", MUTED = "#566686", SUN = "#EF7B2E", FOAM = "#EEF5F8", MIST = "#D6E6EE";
+  const wrap = (t, x, y, maxW, lh, align = "left") => {
+    g.textAlign = align;
+    const words = String(t).split(" "); let line = "";
+    for (const w of words){
+      const test = line ? line + " " + w : w;
+      if (g.measureText(test).width > maxW && line){ g.fillText(line, x, y); y += lh; line = w; } else line = test;
+    }
+    g.fillText(line, x, y); g.textAlign = "left";
+    return y + lh;
+  };
+
+  g.fillStyle = "#fff"; g.fillRect(0, 0, W, work.height);
+
+  // Bandeau
+  g.fillStyle = NAVY; g.fillRect(0, 0, W, 300);
+  const wavePath = (base, amp, ph) => { g.beginPath(); g.moveTo(0, work.height); g.lineTo(0, base);
+    for (let x = 0; x <= W; x += 6) g.lineTo(x, base + Math.sin(x / 75 + ph) * amp);
+    g.lineTo(W, work.height); g.closePath(); };
+  g.fillStyle = SUN; wavePath(282, 13, 1.2); g.fill();
+  g.fillStyle = "#2C86C9"; wavePath(290, 12, 0.4); g.fill();
+  g.fillStyle = "#fff"; wavePath(300, 11, 2.4); g.fill();
+  g.save(); g.beginPath(); g.arc(150, 140, 86, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill(); g.clip();
+  if (logo) g.drawImage(logo, 150 - 90, 140 - 90, 180, 180); g.restore();
+  g.fillStyle = "#fff"; g.font = F(800, 64); g.fillText(CONFIG.brand, 270, 138);
+  g.fillStyle = "#BBD3EA"; g.font = F(400, 34); g.fillText("Reçu de réservation", 270, 190);
+
+  // Référence + tampon
+  g.fillStyle = MUTED; g.font = F(400, 28); g.fillText("Référence", 70, 392);
+  g.fillStyle = NAVY; g.font = F(800, 72); g.fillText(res.ref, 70, 478);
+  g.save(); g.translate(870, 368); g.rotate(-0.1);
+  g.strokeStyle = SUN; g.lineWidth = 5; g.lineJoin = "round";
+  g.strokeRect(-150, -42, 300, 84);
+  g.fillStyle = SUN; g.font = F(800, 30); g.textAlign = "center"; g.fillText("EN VÉRIFICATION", 0, 11);
+  g.restore(); g.textAlign = "left";
+
+  // Détails
+  let y = 560;
+  const rows = [
+    ["Client", res.name],
+    ["Téléphone", prettyPhone(res.phone.startsWith("+") ? res.phone : "+237" + res.phone.replace(/^0+/, ""))],
+    ["Formule", res.pack],
+    ["Personnes", res.guests],
+    ["Arrivée", longDate(res.arrival)],
+    ["Départ", longDate(res.departure)],
+    ["Inclus", res.includes.join(" ; ")],
+    ["Récupération", [res.agency, res.eta ? "vers " + res.eta.replace(":", "h") : ""].filter(Boolean).join(", ") || "À préciser par téléphone"]
+  ];
+  for (const [k, v] of rows){
+    g.fillStyle = MUTED; g.font = F(400, 28); g.fillText(k, 70, y);
+    g.fillStyle = NAVY; g.font = F(600, 32);
+    const end = wrap(v, 340, y, 670, 42);
+    y = Math.max(end, y + 56) + 6;
+    g.fillStyle = MIST; g.fillRect(70, y - 30, W - 140, 2);
+  }
+
+  // Paiement
+  y += 14;
+  const boxTop = y;
+  g.fillStyle = FOAM; g.beginPath(); g.roundRect(50, boxTop, W - 100, 330, 26); g.fill();
+  const line = (label, val, yy, bold, col) => {
+    g.fillStyle = bold ? NAVY : MUTED; g.font = F(bold ? 600 : 400, 30); g.fillText(label, 90, yy);
+    g.fillStyle = col || NAVY; g.font = F(800, bold ? 38 : 32); g.textAlign = "right"; g.fillText(val, W - 90, yy); g.textAlign = "left";
+  };
+  line("Total du séjour", fmt(res.total), boxTop + 70);
+  line("Acompte déclaré", fmt(res.deposit), boxTop + 134);
+  g.fillStyle = MIST; g.fillRect(90, boxTop + 162, W - 180, 2);
+  line("Reste à payer à l'arrivée", fmt(res.rest), boxTop + 222, true, "#C85E15");
+  g.fillStyle = MUTED; g.font = F(400, 26);
+  g.fillText(`${res.method}  ·  ID ${res.txid}`.slice(0, 60), 90, boxTop + 288);
+  y = boxTop + 330 + 56;
+
+  // Ligne de découpe
+  g.setLineDash([14, 12]); g.strokeStyle = "#9FB6C8"; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(40, y); g.lineTo(W - 40, y); g.stroke(); g.setLineDash([]);
+  y += 50;
+
+  // QR + consignes
+  const qr = makeQR(`KRIBIWAVE|${res.ref}|${res.txid}|${res.arrival}`);
+  if (qr) g.drawImage(qr, 70, y, 270, 270);
+  else { g.strokeStyle = MIST; g.lineWidth = 3; g.strokeRect(70, y, 270, 270); }
+  const tx = qr ? 380 : 70, tw = qr ? 630 : 940;
+  g.fillStyle = NAVY; g.font = F(800, 34); let ty = wrap("À votre arrivée à Kribi", tx, y + 40, tw, 44);
+  g.fillStyle = MUTED; g.font = F(400, 29);
+  ty = wrap("Appelez le " + prettyPhone(CONFIG.agencyPhone) + ". Nous venons vous récupérer à l'agence et vous conduisons à l'hôtel.", tx, ty + 4, tw, 40);
+  wrap("Présentez ce reçu à l'accueil.", tx, ty + 10, tw, 40);
+  y += 270 + 56;
+
+  // Pied
+  const when = new Date(res.issuedAt).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
+  g.fillStyle = MUTED; g.font = F(400, 24);
+  y = wrap(`Émis le ${when}. Ce reçu est confirmé par ${CONFIG.brand} après vérification du paiement.`, W / 2, y, W - 160, 34, "center");
+  y += 30;
+
+  // Recadrage final
+  const out = $("#receipt");
+  out.width = W; out.height = y;
+  out.getContext("2d").drawImage(work, 0, 0, W, y, 0, 0, W, y);
+
+  $("#receiptText").textContent =
+    `Reçu ${res.ref}. ${res.name}. Formule ${res.pack}, ${res.guests}. Du ${longDate(res.arrival)} au ${longDate(res.departure)}. ` +
+    `Acompte ${fmt(res.deposit)}, reste ${fmt(res.rest)} à l'arrivée. Statut : en vérification.`;
+  $("#wa").href = waLink();
+}
+
+function waLink(){
+  const msg = [
+    "Bonjour " + CONFIG.brand + ",",
+    "Je vous confirme le paiement de l'acompte pour ma réservation.",
+    "",
+    "Référence : " + res.ref,
+    "Nom : " + res.name,
+    "Formule : " + res.pack + " (" + res.guests + ")",
+    "Arrivée : " + longDate(res.arrival),
+    "Départ : " + longDate(res.departure),
+    "Acompte : " + fmt(res.deposit) + " via " + res.method,
+    "ID de transaction : " + res.txid,
+    "Reste à payer à l'arrivée : " + fmt(res.rest),
+    "",
+    "Merci de confirmer ma réservation."
+  ].join("\n");
+  return "https://wa.me/" + CONFIG.agencyPhone.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
+}
+
+$("#dl").addEventListener("click", () => {
+  $("#receipt").toBlob(b => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b);
+    a.download = "recu-" + res.ref + ".png";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }, "image/png");
+});
+
+$("#again").addEventListener("click", () => {
+  panes[0].reset(); panes[1].reset(); res = {}; refresh(); go(0);
+});
+
+/* Retrouver un reçu déjà créé sur cet appareil */
+const saved = store.get();
+if (saved && saved.ref && saved.includes){
+  $("#retrieve").classList.add("on");
+  $("#retrieveBtn").textContent = "Retrouver mon reçu " + saved.ref;
+  $("#retrieveBtn").addEventListener("click", async () => { res = saved; await showReceipt(); go(2); });
+}
+</script>
+</body>
+</html>
